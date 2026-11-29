@@ -1,0 +1,59 @@
+/* Star Tiles CONCEPT – intuitive layer */
+body.sti #banner .sti-badge{margin-left:8px;font-size:9px}
+.sti-corner{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 2px);z-index:900;font:800 9px/1 system-ui,sans-serif;letter-spacing:.14em;color:#0b1033;background:linear-gradient(90deg,#ffd84a,#ff8a2a);padding:3px 8px;border-radius:99px;pointer-events:none;opacity:.9}
+.sti-sub{margin:-6px 0 10px;font-size:14px;opacity:.85;text-align:center}
+.sti-badge{font:800 10px/1 system-ui;letter-spacing:.12em;background:linear-gradient(90deg,#ffd84a,#ff8a2a);color:#0b1033;padding:3px 7px;border-radius:99px;vertical-align:2px;margin-right:4px}
+/* simpler home */
+body.sti #misBtn,body.sti .online,body.sti #pstat,body.sti details.howto,body.sti #mygames,body.sti #onlResume,body.sti #coins{display:none!important}
+body.sti .sti-how{background:linear-gradient(135deg,#2ee6d6,#3fa6ff)!important;color:#06132b!important}
+/* HUD / footer */
+body.sti #potprev.zero{opacity:.6}
+body.sti #play{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:16px;min-width:96px}
+body.sti #play small{font-size:11px;font-weight:700;opacity:.85;white-space:nowrap}
+body.sti #play.sti-ready{animation:stiReady 1s ease-in-out infinite alternate;box-shadow:0 0 0 3px #39ffec,0 0 22px #39ffec}
+@keyframes stiReady{from{transform:scale(1)}to{transform:scale(1.06)}}
+body.sti #power .sti-pl{display:block;font-size:10px;font-weight:800;letter-spacing:.05em;margin-top:1px}
+body.sti footer{grid-template-columns:1fr 1fr 1fr 1.5fr!important}
+body.sti footer .btn{min-height:58px}
+body.sti #banner{font-size:15px;letter-spacing:.04em}
+/* drag preview: real colors, translucent */
+.tile.sti-ghost{opacity:.55;filter:saturate(1.1);animation:none!important;pointer-events:none}
+.cell.gbad .tile.sti-ghost{opacity:.35;filter:grayscale(.5)}
+.cell.gbad::after{content:'✕';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:900 18px system-ui;text-shadow:0 0 6px #ff3b5c;pointer-events:none}
+.cell{position:relative}
+/* invalid drop */
+.cell.sti-bad{animation:stiBad .45s ease;box-shadow:inset 0 0 0 3px #ff3b5c!important;background:rgba(255,60,100,.3)!important}
+@keyframes stiBad{0%,100%{transform:none}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+#rack .set.sti-shake{animation:stiShake .4s ease}
+@keyframes stiShake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+/* pieces with no room */
+#rack .set.sti-nofit{opacity:.35;filter:grayscale(.8)}
+#rack .set.sti-nofit::after{content:'NO ROOM';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 9px system-ui;letter-spacing:.08em;background:#0b1033cc;color:#fff;padding:2px 5px;border-radius:5px;white-space:nowrap}
+/* bigger tray pieces on phones */
+@media (max-width:600px){body.sti .set .rt{--t:clamp(32px,calc(100vw/11.2),44px)!important}}
+/* readable clear animation: a bit slower */
+body.sti .tile.pop{animation-duration:.75s!important}
+/* hint */
+.sti-hintb{position:fixed;right:10px;z-index:700;border:0;border-radius:99px;padding:6px 12px;font:800 13px system-ui;color:#0b1033;background:#ffd84a;box-shadow:0 2px 10px #0006;cursor:pointer}
+.sti-hintb.nudge{animation:stiNudge 1.2s ease-in-out infinite}
+@keyframes stiNudge{0%,100%{transform:scale(1)}50%{transform:scale(1.12);box-shadow:0 0 18px #ffd84a}}
+.cell.sti-hintc{box-shadow:inset 0 0 0 3px #ffd84a!important;animation:stiHint .8s ease-in-out infinite alternate;cursor:pointer}
+@keyframes stiHint{from{background:rgba(255,216,74,.12)}to{background:rgba(255,216,74,.4)}}
+/* coach bubble */
+.sti-bub{position:fixed;left:50%;transform:translateX(-50%) translateY(10px);width:min(92vw,420px);z-index:950;background:linear-gradient(160deg,#241a5e,#14104a);color:#fff;border:1px solid #ffffff30;border-radius:18px;padding:10px 14px 8px;box-shadow:0 10px 40px #000a;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;font-family:system-ui,sans-serif}
+.sti-bub.show{opacity:1;pointer-events:auto;transform:translateX(-50%)}
+.sti-bub.top{top:calc(env(safe-area-inset-top) + 8px)}.sti-bub.bot{bottom:calc(env(safe-area-inset-bottom) + 92px)}
+.sti-bub.wait{opacity:.55}
+body.sti-dragging .sti-bub{opacity:.15!important;pointer-events:none!important}
+.sti-bub.bot{bottom:calc(env(safe-area-inset-bottom) + 84px)}
+.sti-bub h3{margin:3px 0 4px;font-size:16px}.sti-bub p{margin:0 0 6px;font-size:13.5px;line-height:1.35;opacity:.95}
+.sti-dots{display:flex;gap:5px}.sti-dots i{width:7px;height:7px;border-radius:9px;background:#ffffff40}.sti-dots i.on{width:20px;background:#ffd84a}
+.sti-bb{display:flex;gap:8px;justify-content:flex-end}
+.sti-bb button{border:0;border-radius:12px;padding:8px 16px;font:800 14px system-ui;cursor:pointer;min-height:40px}
+.sti-skip{background:#ffffff18;color:#fff}.sti-ok{background:linear-gradient(90deg,#7d6bff,#b45cff);color:#fff}
+.sti-spot{position:relative;z-index:40;animation:stiSpot 1.1s ease-in-out infinite;border-radius:12px}
+@keyframes stiSpot{0%,100%{box-shadow:0 0 0 2px #ffd84a,0 0 0 0 #ffd84a80}50%{box-shadow:0 0 0 2px #ffd84a,0 0 0 10px #ffd84a00}}
+.sti-pnote{font-size:13px;line-height:1.35;background:#ffd84a22;border:1px solid #ffd84a66;border-radius:10px;padding:8px 10px;margin:6px 0 8px}
+/* wide screens: coach bubble sits in the empty left gutter, never over the tray */
+@media (min-width:1240px){.sti-bub,.sti-bub.top,.sti-bub.bot{left:14px;right:auto;top:96px;bottom:auto;transform:translateY(10px);width:calc((100vw - 900px)/2 - 28px);max-width:340px}
+ .sti-bub.show{transform:none}.sti-bub .sti-bb{flex-wrap:wrap}}
